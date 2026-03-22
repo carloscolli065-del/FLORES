@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti 💛</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    background: linear-gradient(to top, #fffde7, #fff176);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+/* CORAZÓN DE FLORES */
+.heart{
+    position:absolute;
+    width:100%;
+    height:100%;
+}
+
+.flower{
+    position:absolute;
+    font-size:18px;
+    animation: latir 2s infinite;
+}
+
+@keyframes latir{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.3);}
+}
+
+/* CARTA */
+.card{
+    position:relative;
+    width:300px;
+    height:200px;
+    perspective:1000px;
+    cursor:pointer;
+    z-index:2;
+}
+
+.inner{
+    width:100%;
+    height:100%;
+    position:absolute;
+    transition:transform 1s;
+    transform-style:preserve-3d;
+}
+
+.card.open .inner{
+    transform:rotateY(180deg);
+}
+
+.front, .back{
+    position:absolute;
+    width:100%;
+    height:100%;
+    border-radius:15px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    backface-visibility:hidden;
+}
+
+.front{
+    background:#fbc02d;
+    color:white;
+    font-size:1.5rem;
+}
+
+.back{
+    background:white;
+    transform:rotateY(180deg);
+    padding:20px;
+    text-align:center;
+}
+
+.back p{
+    color:#555;
+}
+
+/* BOTÓN */
+button{
+    margin-top:15px;
+    padding:8px 15px;
+    border:none;
+    border-radius:20px;
+    background:#fbc02d;
+    color:white;
+    cursor:pointer;
+}
+
+</style>
+</head>
+<body>
+
+<!-- AUDIO -->
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<!-- CORAZÓN -->
+<div class="heart" id="heart"></div>
+
+<!-- CARTA -->
+<div class="card" onclick="abrirCarta(this)">
+    <div class="inner">
+        <div class="front">
+            💌 Ábreme
+        </div>
+        <div class="back">
+            <p>
+                🌼 Estas flores son para ti 💛<br>
+                Porque haces todo más bonito ✨
+            </p>
+            <button onclick="alert('💛 Te quiero 🌼')">💛</button>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ABRIR CARTA */
+function abrirCarta(card){
+    card.classList.toggle("open");
+}
+
+/* CREAR CORAZÓN DE FLORES */
+const heart = document.getElementById("heart");
+
+for(let i=0; i<150; i++){
+    let flower = document.createElement("div");
+    flower.className = "flower";
+    flower.innerHTML = "🌼";
+
+    let t = Math.random() * Math.PI * 2;
+    let x = 16 * Math.pow(Math.sin(t),3);
+    let y = 13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t);
+
+    flower.style.left = (50 + x * 2) + "%";
+    flower.style.top = (50 - y * 2) + "%";
+
+    heart.appendChild(flower);
+}
+</script>
+
+</body>
+</html>
